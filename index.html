@@ -1,0 +1,1935 @@
+
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>الخاتم الرمزي والجدول - النسخة الشاملة</title>
+  <style>
+    :root{
+      --bg:#ffffff; --fg:#0b2545; --accent:#0b74d1; --accent2:#d13737; --accent3:#38a169; --panel:#f6fbff; --muted:#6b7280; --sun:#ffd166; --moon:#9ec5ff; --earth:#c4f0c5;
+      --circle-bg:#fff7e6;
+    }
+    [data-theme="dark"]{
+      --bg:#071026; --fg:#e6f7ff; --accent:#4da3ff; --accent2:#ff8b8b; --accent3:#68d391; --panel:#071024; --muted:#98a8bf; --sun:#ffda86; --moon:#6ea8ff; --earth:#33503d; --circle-bg:#12202a;
+    }
+    *{box-sizing:border-box}
+    body{font-family: "Segoe UI", Tahoma, Arial; background:var(--bg); color:var(--fg); margin:0; padding:18px;}
+    .container{max-width:1800px;margin:0 auto}
+    header{display:flex;gap:12px;align-items:center;justify-content:space-between; flex-wrap: wrap;}
+    h1{font-size:20px;margin:0}
+    .controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+    button, select, input, textarea{padding:8px 10px;border-radius:8px;border:1px solid rgba(0,0,0,0.08);background:var(--panel);color:var(--fg)}
+    .layout{display:flex;gap:18px;margin-top:16px}
+    .left{flex:1}
+    .right{width:700px}
+    .table-box{background:var(--panel);padding:12px;border-radius:10px}
+    .results{margin-top:12px;padding:10px;border-radius:8px;background:linear-gradient(90deg,rgba(255,255,255,0.02),rgba(0,0,0,0.02))}
+
+    /* الخاتم 15 مربع */
+    .ring{background:var(--panel);padding:14px;border-radius:12px;text-align:center}
+    /* render visually as hex-like layout using CSS grid with 5 cols and 3 rows */
+    .ring-grid{display:grid;grid-template-columns:repeat(5,72px);grid-auto-rows:72px;gap:8px;justify-content:center;direction:ltr}
+    .cell{border-radius:10px;background:linear-gradient(180deg,#fff,#f3f9ff);padding:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;border:2px solid rgba(0,0,0,0.04)}
+    [data-theme="dark"] .cell{background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01))}
+    .cell input{border:0;background:transparent;font-size:18px;text-align:center;width:100%;direction:rtl}
+    .cell .alpha{font-size:12px;margin-top:6px;color:var(--muted)}
+    .center-circle{width:92px;height:92px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto;background:var(--earth);border:4px solid var(--accent);font-weight:800;box-shadow:0 6px 18px rgba(0,0,0,0.08)}
+
+    /* sun and moon badges */
+    .sun{position:absolute;top:-14px;left:50%;transform:translateX(50%);width:26px;height:26px;border-radius:50%;background:var(--sun);display:flex;align-items:center;justify-content:center;font-size:12px}
+    .moon{position:absolute;bottom:-12px;left:50%;transform:translateX(50%);width:26px;height:26px;border-radius:50%;background:var(--moon);display:flex;align-items:center;justify-content:center;font-size:12px}
+
+    .factor-table{display:flex;gap:6px}
+    .col{flex:1;padding:10px;border-radius:8px}
+    .col.blue{background:linear-gradient(180deg,var(--accent),#b3dbff);color:white}
+    .col.red{background:linear-gradient(180deg,var(--accent2),#ffd2d2);color:white}
+    .col.green{background:linear-gradient(180deg,var(--accent3),#c6f6d5);color:white}
+    .col h3{margin:0 0 6px 0;font-size:16px}
+    .small{font-size:13px}
+
+    footer{margin-top:14px;font-size:13px;opacity:0.9}
+
+    /* جداول إضافية */
+    .advanced-tables{margin-top:20px;display:grid;grid-template-columns:1fr 1fr;gap:15px}
+    .advanced-table{background:var(--panel);padding:12px;border-radius:10px;max-height:400px;overflow-y:auto}
+    .advanced-table h3{margin-top:0;font-size:16px;border-bottom:1px solid var(--muted);padding-bottom:5px}
+    .advanced-table table{width:100%;border-collapse:collapse;font-size:12px}
+    .advanced-table th, .advanced-table td{border:1px solid var(--muted);padding:6px;text-align:center}
+    .advanced-table th{background:var(--accent);color:white}
+
+    /* التحليل المتقدم */
+    .advanced-analysis{background:var(--panel);padding:12px;border-radius:10px;margin-top:15px}
+    .name-analysis{margin-top:10px}
+    .name-analysis input{width:200px}
+
+    /* الجدول الشامل */
+    .comprehensive-table{margin-top:20px;background:var(--panel);padding:15px;border-radius:10px}
+    .comprehensive-table h2{margin-top:0;border-bottom:1px solid var(--muted);padding-bottom:8px}
+    .comprehensive-table table{width:100%;border-collapse:collapse;font-size:13px}
+    .comprehensive-table th, .comprehensive-table td{border:1px solid var(--muted);padding:8px;text-align:center}
+    .comprehensive-table th{background:var(--accent);color:white;font-weight:bold}
+    .comprehensive-table tr:nth-child(even){background:rgba(0,0,0,0.03)}
+    [data-theme="dark"] .comprehensive-table tr:nth-child(even){background:rgba(255,255,255,0.03)}
+
+    /* الجدول التفاعلي الجديد */
+    .interactive-table-container {
+      background: var(--panel);
+      padding: 15px;
+      border-radius: 10px;
+      margin-top: 20px;
+      overflow: auto;
+    }
+    
+    .interactive-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    
+    .interactive-table th, 
+    .interactive-table td {
+      border: 1px solid var(--muted);
+      padding: 10px;
+      text-align: center;
+      min-width: 60px;
+    }
+    
+    .interactive-table th {
+      background: var(--accent);
+      color: white;
+      font-weight: bold;
+    }
+    
+    .interactive-table input {
+      width: 100%;
+      border: none;
+      background: transparent;
+      text-align: center;
+      font-size: 14px;
+      color: var(--fg);
+    }
+    
+    .divisible {
+      background-color: rgba(56, 161, 105, 0.2);
+    }
+    
+    .not-divisible {
+      background-color: rgba(209, 55, 55, 0.1);
+    }
+    
+    .controls-row {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 15px;
+      flex-wrap: wrap;
+    }
+    
+    .resizable {
+      resize: both;
+      overflow: auto;
+      min-height: 300px;
+      min-width: 500px;
+    }
+
+    /* الجدول المقلوب الجديد */
+    .flipped-table-container {
+      background: var(--panel);
+      padding: 15px;
+      border-radius: 10px;
+      margin-top: 20px;
+      overflow: auto;
+    }
+    
+    .flipped-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    
+    .flipped-table th, 
+    .flipped-table td {
+      border: 1px solid var(--muted);
+      padding: 10px;
+      text-align: center;
+      min-width: 60px;
+    }
+    
+    .flipped-table th {
+      background: var(--accent);
+      color: white;
+      font-weight: bold;
+    }
+    
+    .flipped-table input {
+      width: 100%;
+      border: none;
+      background: transparent;
+      text-align: center;
+      font-size: 14px;
+      color: var(--fg);
+    }
+    
+    .flipped-divisible {
+      background-color: rgba(56, 161, 105, 0.2);
+    }
+    
+    .flipped-not-divisible {
+      background-color: rgba(209, 55, 55, 0.1);
+    }
+    
+    .istikhara-section {
+      margin-top: 20px;
+      padding: 15px;
+      background: var(--panel);
+      border-radius: 10px;
+    }
+    
+    .istikhara-result {
+      margin-top: 10px;
+      padding: 10px;
+      background: rgba(0,0,0,0.03);
+      border-radius: 5px;
+      font-size: 14px;
+    }
+
+    /* responsive */
+    @media(max-width:900px){.layout{flex-direction:column}.right{width:auto}}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>الخاتم الرمزي والجدول - النسخة الشاملة</h1>
+      <div class="controls">
+        <label>الثيم: <select id="themeSel"><option value="light">فاتح</option><option value="dark">داكن</option></select></label>
+        <label>مجموعة الحروف: <select id="alphaSet"><option value="abjad">أبجد</option><option value="hijai">هجائية</option><option value="nuraniya">نورانية</option></select></label>
+        <label>لغة الحروف: <select id="languageSet">
+          <option value="arabic">العربية</option>
+          <option value="abjad">الأبجدية العددية</option>
+          <option value="kabbalah">الكابالا</option>
+          <option value="solomon">السليمانية</option>
+        </select></label>
+        <button id="resetBtn">إعادة ضبط</button>
+      </div>
+    </header>
+
+    <div class="layout">
+      <div class="left">
+
+        <div class="table-box ring">
+          <h2 style="margin:0 0 8px 0">الخاتم الرمزي (15 عنصر)</h2>
+          <div style="font-size:13px;margin-bottom:10px">التحكم الكامل. يمكنك الكتابة بالأبجديات الثلاثة والتحويل المقلوب ورسم الخاتم بأوامر زاوية.</div>
+
+          <div style="display:flex;gap:8px;margin-bottom:10px;align-items:center">
+            <label>أمر الرسم (مثال: C=14;U=13;D=15;UR=2;BR=4):</label>
+            <input id="cmdInput" placeholder="C=14;U=13;D=15;UR=2;BR=4" style="min-width:260px" />
+            <button id="applyCmd">ارسم الخاتم بالأمر</button>
+          </div>
+
+          <div style="display:flex;gap:8px;align-items:center;margin-bottom:8px">
+            <label>مقابلة مركزية (C):</label>
+            <input id="centerVal" style="width:80px" />
+            <label>أعلى (U):</label><input id="upVal" style="width:60px" />
+            <label>أسفل (D):</label><input id="downVal" style="width:60px" />
+            <label>يمين (R):</label><input id="rightVal" style="width:60px" />
+          </div>
+
+          <div style="display:flex;gap:8px;align-items:center;margin-bottom:8px">
+            <label>قلب الحروف:</label>
+            <button id="flipH">قلب أفقي</button>
+            <button id="flipV">قلب عمودي</button>
+            <label>أدخل نص للوسط (سيكتب ومقلوبه):</label>
+            <input id="centerText" placeholder="دي" style="width:120px" />
+          </div>
+
+          <div class="ring-grid" id="ringGrid"></div>
+
+          <div style="margin-top:10px;display:flex;gap:8px;justify-content:center">
+            <button id="analyzeRing">حلل الخاتم</button>
+            <button id="resetRing">إعادة الخاتم</button>
+          </div>
+          <div id="ringAnalysis" class="results" style="margin-top:10px"></div>
+        </div>
+
+        <!-- قسم التحليل المتقدم -->
+        <div class="advanced-analysis">
+          <h2 style="margin:0 0 8px 0">التحليل المتقدم للأسماء والجفر</h2>
+          
+          <div class="name-analysis">
+            <label>أدخل اسم للتحليل: </label>
+            <input id="nameInput" placeholder="أدخل اسمًا للتحليل" />
+            <button id="analyzeName">تحليل الاسم</button>
+            <div id="nameAnalysisResult" class="results" style="margin-top:10px"></div>
+          </div>
+          
+          <div style="margin-top:15px">
+            <label>نوع الاستنطاق: </label>
+            <select id="vocalizationType">
+              <option value="normal">عادي</option>
+              <option value="upper">كبير</option>
+              <option value="middle">وسطي</option>
+              <option value="lower">صغير</option>
+            </select>
+            <button id="updateVocalization">تحديث الاستنطاق</button>
+          </div>
+        </div>
+
+        <!-- جداول إضافية -->
+        <div class="advanced-tables">
+          <div class="advanced-table">
+            <h3>جدول استنطاق الحروف</h3>
+            <table id="vocalizationTable">
+              <thead>
+                <tr>
+                  <th>الرقم</th>
+                  <th>الحروف</th>
+                  <th>استنطاق كبير</th>
+                  <th>استنطاق وسطي</th>
+                  <th>استنطاق صغير</th>
+                </tr>
+              </thead>
+              <tbody id="vocalizationTableBody">
+                <!-- سيتم ملؤه ديناميكيًا -->
+              </tbody>
+            </table>
+          </div>
+
+          <div class="advanced-table">
+            <h3>جدول الجفر والإدريسي</h3>
+            <table id="gematriaTable">
+              <thead>
+                <tr>
+                  <th>الرقم</th>
+                  <th>الجفر</th>
+                  <th>الإدريسي</th>
+                  <th>حكمة سليمان</th>
+                  <th>حكمة لقمان</th>
+                </tr>
+              </thead>
+              <tbody id="gematriaTableBody">
+                <!-- سيتم ملؤه ديناميكيًا -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- الجدول الشامل -->
+        <div class="comprehensive-table">
+          <h2>الجدول الشامل للتحليلات</h2>
+          <div style="display:flex;gap:10px;margin-bottom:15px;flex-wrap:wrap">
+            <button id="updateComprehensive">تحديث الجدول الشامل</button>
+            <label>حساب المضاعف المشترك: 
+              <select id="multipleType">
+                <option value="lcm">الأصغر (LCM)</option>
+                <option value="middle">الأوسط</option>
+                <option value="largest">الأكبر</option>
+              </select>
+            </label>
+            <label>حساب القاسم المشترك: 
+              <select id="divisorType">
+                <option value="gcd">الأكبر (GCD)</option>
+                <option value="middle">الأوسط</option>
+                <option value="smallest">الأصغر</option>
+              </select>
+            </label>
+          </div>
+          <table id="comprehensiveTable">
+            <thead>
+              <tr>
+                <th>النوع</th>
+                <th>القيمة</th>
+                <th>الحرف الموازي</th>
+                <th>المضاعف المشترك</th>
+                <th>القاسم المشترك</th>
+                <th>الجفر</th>
+                <th>الإدريسي</th>
+                <th>حكمة سليمان</th>
+                <th>حكمة لقمان</th>
+                <th>خدمة الدابة</th>
+              </tr>
+            </thead>
+            <tbody id="comprehensiveTableBody">
+              <!-- سيتم ملؤه ديناميكيًا -->
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+
+      <div class="right">
+        <!-- الجدول المقلوب الجديد -->
+        <div class="flipped-table-container resizable">
+          <h2 style="margin:0 0 15px 0">جدول القواسم المقلوب (المقسوم عليه في الأعلى)</h2>
+          
+          <div class="controls-row">
+            <button id="addFlippedRowBtn">إضافة صف</button>
+            <button id="addFlippedColBtn">إضافة عمود</button>
+            <button id="calculateFlippedBtn">حساب القواسم</button>
+            <button id="resetFlippedBtn">إعادة تعيين الجدول</button>
+            <label>إظهار الحروف: 
+              <select id="flippedCharSystem">
+                <option value="abjad">أبجدية</option>
+                <option value="hijai">هجائية</option>
+                <option value="none">بدون أحرف</option>
+              </select>
+            </label>
+          </div>
+          
+          <table class="flipped-table" id="flippedTable">
+            <thead id="flippedHeader">
+              <tr>
+                <th>القاسم \ المقسوم عليه</th>
+                <!-- سيتم إضافة العناوين ديناميكيًا -->
+              </tr>
+            </thead>
+            <tbody id="flippedBody">
+              <!-- سيتم إضافة الصفوف ديناميكيًا -->
+            </tbody>
+          </table>
+          
+          <div class="istikhara-section">
+            <h3>الاستخارة القرآنية</h3>
+            <div class="controls-row">
+              <button id="calculateIstikhara">استخارة من الجدول</button>
+              <button id="randomIstikhara">استخارة عشوائية</button>
+              <input type="number" id="customNumber" placeholder="أدخل رقم مخصص" style="width: 150px;">
+              <button id="customIstikhara">استخارة مخصصة</button>
+            </div>
+            <div id="istikharaResult" class="istikhara-result">
+              ستظهر نتيجة الاستخارة هنا...
+            </div>
+          </div>
+        </div>
+
+        <!-- الجدول التفاعلي الأساسي -->
+        <div class="interactive-table-container">
+          <h2 style="margin:0 0 15px 0">جدول تحليل القواسم والمضاعفات التفاعلي</h2>
+          
+          <div class="controls-row">
+            <button id="addRowBtn">إضافة صف</button>
+            <button id="addColBtn">إضافة عمود</button>
+            <button id="calculateBtn">حساب القواسم</button>
+            <button id="resetTableBtn">إعادة تعيين الجدول</button>
+            <label>نظام الحروف: 
+              <select id="tableCharSystem">
+                <option value="abjad">أبجدية</option>
+                <option value="hijai">هجائية</option>
+                <option value="none">بدون أحرف</option>
+              </select>
+            </label>
+          </div>
+          
+          <table class="interactive-table" id="interactiveTable">
+            <thead>
+              <tr id="tableHeader">
+                <th>القاسم</th>
+                <!-- سيتم إضافة العناوين ديناميكيًا -->
+              </tr>
+            </thead>
+            <tbody id="tableBody">
+              <!-- سيتم إضافة الصفوف ديناميكيًا -->
+            </tbody>
+          </table>
+          
+          <div id="tableResults" class="results" style="margin-top:15px">
+            <h3>نتائج التحليل:</h3>
+            <div id="gcdResult">القاسم المشترك الأكبر (GCD): --</div>
+            <div id="lcmResult">المضاعف المشترك الأصغر (LCM): --</div>
+            <div id="middleDivisorResult">القاسم المشترك الأوسط: --</div>
+            <div id="middleMultipleResult">المضاعف المشترك الأوسط: --</div>
+          </div>
+        </div>
+
+        <div class="table-box">
+          <h2 style="margin:0 0 8px 0">جدول القواسم والمضاعفات</h2>
+          <div style="display:flex;gap:8px;align-items:center;margin-bottom:8px">
+            <label>أدخل أرقام: </label>
+            <input id="numsInput" placeholder="مثال: 2,3,6" />
+            <button id="analyzeBtn">حلل</button>
+          </div>
+          <div class="factor-table">
+            <div class="col blue">
+              <h3>القواسم</h3>
+              <div id="divisors" class="small">--</div>
+            </div>
+            <div class="col red">
+              <h3>المضاعفات المشتركة</h3>
+              <div id="multiples" class="small">--</div>
+            </div>
+            <div class="col green">
+              <h3>القاسم المشترك الأوسط</h3>
+              <div id="middleDivisor" class="small">--</div>
+            </div>
+          </div>
+          <div class="results" id="analysisOut"></div>
+
+          <div style="height:12px"></div>
+          <div class="small">قاسم مشترك أكبر و الأقل: <span id="gcdlcm">--</span></div>
+          <div style="height:12px"></div>
+          <div style="display:flex;gap:8px">
+            <div style="flex:1">
+              <h3 style="margin:0 0 6px 0">جدول المضاعفات</h3>
+              <div id="multTable"></div>
+            </div>
+            <div style="flex:1">
+              <h3 style="margin:0 0 6px 0">مرجع: المعلمة مشاعل</h3>
+              <div style="font-size:13px">المعلمة مشاعل: مرجع تفسيري وتنفيذي للطرق الصفية.</div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- جدول خدمة الدابة وأسماء الله الحسنى -->
+        <div class="table-box" style="margin-top:15px">
+          <h2 style="margin:0 0 8px 0">خدمة الدابة وأسماء الله الحسنى</h2>
+          <div id="divineNamesTable">
+            <table style="width:100%;font-size:12px">
+              <thead>
+                <tr>
+                  <th>الرقم</th>
+                  <th>الاسم الإلهي</th>
+                  <th>القيمة العددية</th>
+                  <th>التأثير</th>
+                  <th>الحرف الموازي</th>
+                </tr>
+              </thead>
+              <tbody id="divineNamesBody">
+                <!-- سيتم ملؤه ديناميكيًا -->
+              </tbody>
+            </table>
+          </div>
+          <div class="results" id="divineAnalysis" style="margin-top:10px"></div>
+        </div>
+
+      </div>
+    </div>
+
+    <footer>ملف تجريبي. يمكنك نسخ الصفحة كملف .html وتشغيلها محلياً.</footer>
+  </div>
+
+<script>
+// دوائر الحروف: مجموعات
+const alphabets = {
+  abjad: ['ا','ب','ج','د','ه','و','ز','ح','ط','ي','ك','ل','م','ن','س','ع','ف','ص','ق','ر','ش','ت','ث','خ','ذ','ض','ظ','غ'],
+  hijai: ['ا','ب','ت','ث','ج','ح','خ','د','ذ','ر','ز','س','ش','ص','ض','ط','ظ','ع','غ','ف','ق','ك','ل','م','ن','ه','و','ي'],
+  nuraniya: ['ٱ','أ','ب','ت','ث','ج','ح','خ','د','ذ','ر','ز','س','ش','ص','ض','ط','ظ','ع','غ','ف','ق','ك','ل','م','ن','ه','و','ي']
+};
+
+// أنظمة اللغات المختلفة
+const languageSystems = {
+  arabic: {
+    name: "العربية",
+    getChar: (n) => alphabets.hijai[(n-1) % alphabets.hijai.length]
+  },
+  abjad: {
+    name: "الأبجدية العددية", 
+    getChar: (n) => alphabets.abjad[(n-1) % alphabets.abjad.length]
+  },
+  kabbalah: {
+    name: "الكابالا",
+    getChar: (n) => {
+      const kabbalahChars = ['א', 'ב', 'ג', 'ד', 'ה', 'ו', 'ז', 'ח', 'ט', 'י', 'כ', 'ל', 'מ', 'נ', 'ס', 'ע', 'פ', 'צ', 'ק', 'ר', 'ש', 'ת'];
+      return kabbalahChars[(n-1) % kabbalahChars.length] || '?';
+    }
+  },
+  solomon: {
+    name: "السليمانية",
+    getChar: (n) => {
+      const solomonChars = ['α', 'β', 'γ', 'δ', 'ε', 'ϛ', 'ζ', 'η', 'θ', 'ι', 'κ', 'λ', 'μ', 'ν', 'ξ', 'ο', 'π', 'ϟ', 'ρ', 'σ', 'τ', 'υ', 'φ', 'χ', 'ψ', 'ω'];
+      return solomonChars[(n-1) % solomonChars.length] || '?';
+    }
+  }
+};
+
+// أسماء الله الحسنى الـ12 الأساسية
+const divineNames = [
+  { number: 1, name: "الله", value: 66, effect: "الذات الإلهية" },
+  { number: 2, name: "الرحمن", value: 298, effect: "الرحمة الشاملة" },
+  { number: 3, name: "الرحيم", value: 258, effect: "الرحمة الخاصة" },
+  { number: 4, name: "الملك", value: 90, effect: "الملك المطلق" },
+  { number: 5, name: "القدوس", value: 170, effect: "التقديس والطهارة" },
+  { number: 6, name: "السلام", value: 131, effect: "السلام والأمان" },
+  { number: 7, name: "المؤمن", value: 137, effect: "الأمن والإيمان" },
+  { number: 8, name: "المهيمن", value: 145, effect: "الرقابة والحفظ" },
+  { number: 9, name: "العزيز", value: 94, effect: "العزة والمنعة" },
+  { number: 10, name: "الجبار", value: 206, effect: "الجبروت والقهر" },
+  { number: 11, name: "المتكبر", value: 662, effect: "التعظيم والكبرياء" },
+  { number: 12, name: "الخالق", value: 731, effect: "الخلق والإبداع" }
+];
+
+// الحكم السليمانية ولقمان
+const wisdomSayings = [
+  { type: "سليمان", text: "الحكمة خير من القوة", application: "التواضع والحكمة", value: 73 },
+  { type: "سليمان", text: "الرد باللين يصد العدوان", application: "اللين في الرد", value: 128 },
+  { type: "سليمان", text: "الصبر مفتاح الفرج", application: "الصبر على البلاء", value: 294 },
+  { type: "لقمان", text: "لا تمش في الأرض مرحا", application: "التواضع في المشي", value: 156 },
+  { type: "لقمان", text: "اغضض من صوتك", application: "خفض الصوت", value: 872 },
+  { type: "لقمان", text: "إن أنكر الأصوات لصوت الحمير", application: "كراهية الصوت العالي", value: 531 }
+];
+
+// بيانات الاستخارة
+const istikharaData = {
+  quran: [
+    {surah: "الفاتحة", ayah: 1, text: "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ"},
+    {surah: "الفاتحة", ayah: 2, text: "الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ"},
+    {surah: "الفاتحة", ayah: 3, text: "الرَّحْمَٰنِ الرَّحِيمِ"},
+    {surah: "الفاتحة", ayah: 4, text: "مَالِكِ يَوْمِ الدِّينِ"},
+    {surah: "الفاتحة", ayah: 5, text: "إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ"},
+    {surah: "الفاتحة", ayah: 6, text: "اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ"},
+    {surah: "الفاتحة", ayah: 7, text: "صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ"},
+    {surah: "البقرة", ayah: 1, text: "الم"},
+    {surah: "البقرة", ayah: 2, text: "ذَٰلِكَ الْكِتَابُ لَا رَيْبَ ۛ فِيهِ ۛ هُدًى لِّلْمُتَّقِينَ"},
+    {surah: "البقرة", ayah: 3, text: "الَّذِينَ يُؤْمِنُونَ بِالْغَيْبِ وَيُقِيمُونَ الصَّلَاةَ وَمِمَّا رَزَقْنَاهُمْ يُنفِقُونَ"},
+    {surah: "البقرة", ayah: 4, text: "وَالَّذِينَ يُؤْمِنُونَ بِمَا أُنزِلَ إِلَيْكَ وَمَا أُنزِلَ مِن قَبْلِكَ وَبِالْآخِرَةِ هُمْ يُوقِنُونَ"},
+    {surah: "البقرة", ayah: 5, text: "أُولَٰئِكَ عَلَىٰ هُدًى مِّن رَّبِّهِمْ ۖ وَأُولَٰئِكَ هُمُ الْمُفْلِحُونَ"},
+    {surah: "البقرة", ayah: 6, text: "إِنَّ الَّذِينَ كَفَرُوا سَوَاءٌ عَلَيْهِمْ أَأَنذَرْتَهُمْ أَمْ لَمْ تُنذِرْهُمْ لَا يُؤْمِنُونَ"},
+    {surah: "البقرة", ayah: 7, text: "خَتَمَ اللَّهُ عَلَىٰ قُلُوبِهِمْ وَعَلَىٰ سَمْعِهِمْ ۖ وَعَلَىٰ أَبْصَارِهِمْ غِشَاوَةٌ ۖ وَلَهُمْ عَذَابٌ عَظِيمٌ"},
+    {surah: "البقرة", ayah: 8, text: "وَمِنَ النَّاسِ مَن يَقُولُ آمَنَّا بِاللَّهِ وَبِالْيَوْمِ الْآخِرِ وَمَا هُم بِمُؤْمِنِينَ"},
+    {surah: "البقرة", ayah: 9, text: "يُخَادِعُونَ اللَّهَ وَالَّذِينَ آمَنُوا وَمَا يَخْدَعُونَ إِلَّا أَنفُسَهُمْ وَمَا يَشْعُرُونَ"},
+    {surah: "البقرة", ayah: 10, text: "فِي قُلُوبِهِم مَّرَضٌ فَزَادَهُمُ اللَّهُ مَرَضًا ۖ وَلَهُمْ عَذَابٌ أَلِيمٌ بِمَا كَانُوا يَكْذِبُونَ"},
+    {surah: "البقرة", ayah: 11, text: "وَإِذَا قِيلَ لَهُمْ لَا تُفْسِدُوا فِي الْأَرْضِ قَالُوا إِنَّمَا نَحْنُ مُصْلِحُونَ"},
+    {surah: "البقرة", ayah: 12, text: "أَلَا إِنَّهُمْ هُمُ الْمُفْسِدُونَ وَلَٰكِن لَّا يَشْعُرُونَ"},
+    {surah: "البقرة", ayah: 13, text: "وَإِذَا قِيلَ لَهُمْ آمِنُوا كَمَا آمَنَ النَّاسُ قَالُوا أَنُؤْمِنُ كَمَا آمَنَ السُّفَهَاءُ ۗ أَلَا إِنَّهُمْ هُمُ السُّفَهَاءُ وَلَٰكِن لَّا يَعْلَمُونَ"},
+    {surah: "البقرة", ayah: 14, text: "وَإِذَا لَقُوا الَّذِينَ آمَنُوا قَالُوا آمَنَّا وَإِذَا خَلَوْا إِلَىٰ شَيَاطِينِهِمْ قَالُوا إِنَّا مَعَكُمْ إِنَّمَا نَحْنُ مُسْتَهْزِئُونَ"},
+    {surah: "البقرة", ayah: 15, text: "اللَّهُ يَسْتَهْزِئُ بِهِمْ وَيَمُدُّهُمْ فِي طُغْيَانِهِمْ يَعْمَهُونَ"},
+    {surah: "البقرة", ayah: 16, text: "أُولَٰئِكَ الَّذِينَ اشْتَرَوُا الضَّلَالَةَ بِالْهُدَىٰ فَمَا رَبِحَت تِّجَارَتُهُمْ وَمَا كَانُوا مُهْتَدِينَ"},
+    {surah: "البقرة", ayah: 17, text: "مَثَلُهُمْ كَمَثَلِ الَّذِي اسْتَوْقَدَ نَارًا فَلَمَّا أَضَاءَتْ مَا حَوْلَهُ ذَهَبَ اللَّهُ بِنُورِهِمْ وَتَرَكَهُمْ فِي ظُلُمَاتٍ لَّا يُبْصِرُونَ"},
+    {surah: "البقرة", ayah: 18, text: "صُمٌّ بُكْمٌ عُمْيٌ فَهُمْ لَا يَرْجِعُونَ"},
+    {surah: "البقرة", ayah: 19, text: "أَوْ كَصَيِّبٍ مِّنَ السَّمَاءِ فِيهِ ظُلُمَاتٌ وَرَعْدٌ وَبَرْقٌ يَجْعَلُونَ أَصَابِعَهُمْ فِي آذَانِهِم مِّنَ الصَّوَاعِقِ حَذَرَ الْمَوْتِ ۚ وَاللَّهُ مُحِيطٌ بِالْكَافِرِينَ"},
+    {surah: "البقرة", ayah: 20, text: "يَكَادُ الْبَرْقُ يَخْطَفُ أَبْصَارَهُمْ ۖ كُلَّمَا أَضَاءَ لَهُم مَّشَوْا فِيهِ وَإِذَا أَظْلَمَ عَلَيْهِمْ قَامُوا ۚ وَلَوْ شَاءَ اللَّهُ لَذَهَبَ بِسَمْعِهِمْ وَأَبْصَارِهِمْ ۚ إِنَّ اللَّهُ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ"}
+  ],
+  hadith: [
+    {source: "صحيح البخاري", text: "إنما الأعمال بالنيات"},
+    {source: "صحيح البخاري", text: "بنى الإسلام على خمس"},
+    {source: "صحيح مسلم", text: "من حسن إسلام المرء تركه ما لا يعنيه"},
+    {source: "الترمذي", text: "اتق الله حيثما كنت"},
+    {source: "النسائي", text: "لا يؤمن أحدكم حتى يحب لأخيه ما يحب لنفسه"}
+  ]
+};
+
+// دوال رياضية أساسية
+function gcd(a, b) {
+  if (b === 0) return a;
+  return gcd(b, a % b);
+}
+
+function lcm(a, b) {
+  return (a * b) / gcd(a, b);
+}
+
+function parseNums(s) {
+  return s.split(/[,;\s]+/).map(x => parseInt(x)).filter(n => !isNaN(n));
+}
+
+// حساب القاسم المشترك الأوسط
+function calculateMiddleDivisor(numbers) {
+  if (numbers.length === 0) return 0;
+  
+  const allDivisors = [];
+  const maxNum = Math.max(...numbers);
+  
+  for (let i = 1; i <= maxNum; i++) {
+    if (numbers.every(n => n % i === 0)) {
+      allDivisors.push(i);
+    }
+  }
+  
+  if (allDivisors.length === 0) return 0;
+  if (allDivisors.length === 1) return allDivisors[0];
+  
+  const middleIndex = Math.floor(allDivisors.length / 2);
+  return allDivisors[middleIndex];
+}
+
+// حساب المضاعف المشترك الأوسط
+function calculateMiddleMultiple(numbers, limit = 100) {
+  if (numbers.length === 0) return 0;
+  
+  let commonMultiples = [];
+  const maxNum = Math.max(...numbers);
+  
+  for (let i = 1; i <= limit; i++) {
+    const multiple = maxNum * i;
+    if (numbers.every(n => multiple % n === 0)) {
+      commonMultiples.push(multiple);
+    }
+  }
+  
+  if (commonMultiples.length === 0) return 0;
+  if (commonMultiples.length === 1) return commonMultiples[0];
+  
+  const middleIndex = Math.floor(commonMultiples.length / 2);
+  return commonMultiples[middleIndex];
+}
+
+// ========== الجدول المقلوب الجديد ==========
+let flippedTableData = [
+  [6, 9, 12]  // الأرقام المقسوم عليها (في الأعلى)
+];
+
+function initializeFlippedTable() {
+  const flippedHeader = document.getElementById('flippedHeader');
+  const flippedBody = document.getElementById('flippedBody');
+  
+  // تحديث الرأس
+  flippedHeader.innerHTML = '<th>القاسم \\ المقسوم عليه</th>';
+  for (let i = 0; i < flippedTableData[0].length; i++) {
+    const th = document.createElement('th');
+    th.contentEditable = true;
+    th.textContent = flippedTableData[0][i];
+    th.addEventListener('blur', updateFlippedTableData);
+    th.addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        this.blur();
+      }
+    });
+    flippedHeader.appendChild(th);
+  }
+  
+  // تحديث الجسم
+  flippedBody.innerHTML = '';
+  for (let i = 1; i <= 10; i++) {
+    const row = document.createElement('tr');
+    
+    const divisorCell = document.createElement('td');
+    divisorCell.textContent = i;
+    divisorCell.style.fontWeight = 'bold';
+    divisorCell.style.background = 'rgba(0,0,0,0.05)';
+    row.appendChild(divisorCell);
+    
+    for (let j = 0; j < flippedTableData[0].length; j++) {
+      const cell = document.createElement('td');
+      const value = flippedTableData[0][j];
+      const result = value / i;
+      
+      if (Number.isInteger(result)) {
+        cell.className = 'flipped-divisible';
+        cell.textContent = `${result}`;
+        
+        // إضافة الحروف إذا كان النظام مختار
+        const charSystem = document.getElementById('flippedCharSystem').value;
+        if (charSystem !== 'none') {
+          const char = getTableChar(charSystem, result);
+          cell.textContent += ` (${char})`;
+        }
+      } else {
+        cell.className = 'flipped-not-divisible';
+        cell.textContent = value;
+        
+        // إضافة الحروف إذا كان النظام مختار
+        const charSystem = document.getElementById('flippedCharSystem').value;
+        if (charSystem !== 'none') {
+          const char = getTableChar(charSystem, value);
+          cell.textContent += ` (${char})`;
+        }
+      }
+      
+      cell.addEventListener('dblclick', function() {
+        this.contentEditable = true;
+        this.focus();
+      });
+      
+      cell.addEventListener('blur', function() {
+        this.contentEditable = false;
+      });
+      
+      cell.addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          this.blur();
+          updateFlippedTableData();
+        }
+      });
+      
+      row.appendChild(cell);
+    }
+    
+    flippedBody.appendChild(row);
+  }
+}
+
+function updateFlippedTableData() {
+  const headerCells = document.querySelectorAll('#flippedHeader th');
+  flippedTableData[0] = [];
+  
+  for (let i = 1; i < headerCells.length; i++) {
+    const value = parseInt(headerCells[i].textContent);
+    if (!isNaN(value)) {
+      flippedTableData[0].push(value);
+    } else {
+      flippedTableData[0].push(1); // قيمة افتراضية إذا كانت غير صالحة
+    }
+  }
+  
+  initializeFlippedTable();
+}
+
+function addFlippedRow() {
+  // إضافة صف جديد للرأس
+  const flippedHeader = document.getElementById('flippedHeader');
+  const newTh = document.createElement('th');
+  newTh.contentEditable = true;
+  newTh.textContent = (flippedTableData[0].length + 1) * 2; // قيمة افتراضية
+  newTh.addEventListener('blur', updateFlippedTableData);
+  newTh.addEventListener('keypress', function(e) {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      this.blur();
+    }
+  });
+  flippedHeader.appendChild(newTh);
+  
+  // تحديث flippedTableData
+  flippedTableData[0].push((flippedTableData[0].length + 1) * 2);
+  
+  // إضافة خلايا للصفوف الموجودة
+  const flippedBody = document.getElementById('flippedBody');
+  const rows = flippedBody.querySelectorAll('tr');
+  
+  for (let i = 0; i < rows.length; i++) {
+    const cell = document.createElement('td');
+    const value = flippedTableData[0][flippedTableData[0].length - 1];
+    const divisor = i + 1;
+    const result = value / divisor;
+    
+    if (Number.isInteger(result)) {
+      cell.className = 'flipped-divisible';
+      cell.textContent = `${result}`;
+      
+      const charSystem = document.getElementById('flippedCharSystem').value;
+      if (charSystem !== 'none') {
+        const char = getTableChar(charSystem, result);
+        cell.textContent += ` (${char})`;
+      }
+    } else {
+      cell.className = 'flipped-not-divisible';
+      cell.textContent = value;
+      
+      const charSystem = document.getElementById('flippedCharSystem').value;
+      if (charSystem !== 'none') {
+        const char = getTableChar(charSystem, value);
+        cell.textContent += ` (${char})`;
+      }
+    }
+    
+    cell.addEventListener('dblclick', function() {
+      this.contentEditable = true;
+      this.focus();
+    });
+    
+    cell.addEventListener('blur', function() {
+      this.contentEditable = false;
+    });
+    
+    cell.addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        this.blur();
+        updateFlippedTableData();
+      }
+    });
+    
+    rows[i].appendChild(cell);
+  }
+}
+
+function addFlippedColumn() {
+  // إضافة صف جديد (مقسوم عليه جديد)
+  const newRow = [];
+  for (let i = 0; i < flippedTableData[0].length; i++) {
+    newRow.push(flippedTableData[0][i] + 3); // قيمة مختلفة
+  }
+  
+  // إضافة عمود جديد للرأس
+  const flippedHeader = document.getElementById('flippedHeader');
+  const newTh = document.createElement('th');
+  newTh.contentEditable = true;
+  newTh.textContent = newRow[0];
+  newTh.addEventListener('blur', updateFlippedTableData);
+  newTh.addEventListener('keypress', function(e) {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      this.blur();
+    }
+  });
+  flippedHeader.appendChild(newTh);
+  
+  // تحديث flippedTableData
+  flippedTableData[0].push(newRow[0]);
+  
+  // إضافة خلايا للصفوف الموجودة
+  const flippedBody = document.getElementById('flippedBody');
+  const rows = flippedBody.querySelectorAll('tr');
+  
+  for (let i = 0; i < rows.length; i++) {
+    const cell = document.createElement('td');
+    const value = flippedTableData[0][flippedTableData[0].length - 1];
+    const divisor = i + 1;
+    const result = value / divisor;
+    
+    if (Number.isInteger(result)) {
+      cell.className = 'flipped-divisible';
+      cell.textContent = `${result}`;
+      
+      const charSystem = document.getElementById('flippedCharSystem').value;
+      if (charSystem !== 'none') {
+        const char = getTableChar(charSystem, result);
+        cell.textContent += ` (${char})`;
+      }
+    } else {
+      cell.className = 'flipped-not-divisible';
+      cell.textContent = value;
+      
+      const charSystem = document.getElementById('flippedCharSystem').value;
+      if (charSystem !== 'none') {
+        const char = getTableChar(charSystem, value);
+        cell.textContent += ` (${char})`;
+      }
+    }
+    
+    cell.addEventListener('dblclick', function() {
+      this.contentEditable = true;
+      this.focus();
+    });
+    
+    cell.addEventListener('blur', function() {
+      this.contentEditable = false;
+    });
+    
+    cell.addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        this.blur();
+        updateFlippedTableData();
+      }
+    });
+    
+    rows[i].appendChild(cell);
+  }
+}
+
+function resetFlippedTable() {
+  flippedTableData = [[6, 9, 12]];
+  initializeFlippedTable();
+}
+
+// دالة الاستخارة
+function calculateIstikhara() {
+  const numbers = flippedTableData[0];
+  if (numbers.length === 0) return;
+  
+  // جمع جميع الأرقام في الجدول
+  let total = 0;
+  numbers.forEach(num => {
+    total += num;
+  });
+  
+  // إضافة أرقام الصفوف (المقسوم)
+  for (let i = 1; i <= 10; i++) {
+    total += i;
+  }
+  
+  // حساب الفهرس بناءً على المجموع
+  const quranIndex = total % istikharaData.quran.length;
+  const hadithIndex = total % istikharaData.hadith.length;
+  
+  const quranItem = istikharaData.quran[quranIndex];
+  const hadithItem = istikharaData.hadith[hadithIndex];
+  
+  const resultDiv = document.getElementById('istikharaResult');
+  resultDiv.innerHTML = `
+    <h4>نتيجة الاستخارة:</h4>
+    <p><strong>السورة:</strong> ${quranItem.surah}</p>
+    <p><strong>الآية:</strong> ${quranItem.ayah}</p>
+    <p><strong>النص:</strong> "${quranItem.text}"</p>
+    <p><strong>الحديث:</strong> ${hadithItem.source}</p>
+    <p><strong>النص:</strong> "${hadithItem.text}"</p>
+    <p><strong>المجموع المستخدم:</strong> ${total}</p>
+  `;
+}
+
+function randomIstikhara() {
+  const quranIndex = Math.floor(Math.random() * istikharaData.quran.length);
+  const hadithIndex = Math.floor(Math.random() * istikharaData.hadith.length);
+  
+  const quranItem = istikharaData.quran[quranIndex];
+  const hadithItem = istikharaData.hadith[hadithIndex];
+  
+  const resultDiv = document.getElementById('istikharaResult');
+  resultDiv.innerHTML = `
+    <h4>نتيجة الاستخارة العشوائية:</h4>
+    <p><strong>السورة:</strong> ${quranItem.surah}</p>
+    <p><strong>الآية:</strong> ${quranItem.ayah}</p>
+    <p><strong>النص:</strong> "${quranItem.text}"</p>
+    <p><strong>الحديث:</strong> ${hadithItem.source}</p>
+    <p><strong>النص:</strong> "${hadithItem.text}"</p>
+  `;
+}
+
+function customIstikhara() {
+  const customNumber = parseInt(document.getElementById('customNumber').value);
+  if (isNaN(customNumber)) {
+    alert('يرجى إدخال رقم صحيح');
+    return;
+  }
+  
+  const quranIndex = customNumber % istikharaData.quran.length;
+  const hadithIndex = customNumber % istikharaData.hadith.length;
+  
+  const quranItem = istikharaData.quran[quranIndex];
+  const hadithItem = istikharaData.hadith[hadithIndex];
+  
+  const resultDiv = document.getElementById('istikharaResult');
+  resultDiv.innerHTML = `
+    <h4>نتيجة الاستخارة المخصصة:</h4>
+    <p><strong>الرقم المدخل:</strong> ${customNumber}</p>
+    <p><strong>السورة:</strong> ${quranItem.surah}</p>
+    <p><strong>الآية:</strong> ${quranItem.ayah}</p>
+    <p><strong>النص:</strong> "${quranItem.text}"</p>
+    <p><strong>الحديث:</strong> ${hadithItem.source}</p>
+    <p><strong>النص:</strong> "${hadithItem.text}"</p>
+  `;
+}
+
+// ========== نهاية الجدول المقلوب ==========
+
+// دوال الجدول التفاعلي الأساسي
+let tableData = [
+  [6, 9, 12]
+];
+
+function initializeInteractiveTable() {
+  const tableHeader = document.getElementById('tableHeader');
+  const tableBody = document.getElementById('tableBody');
+  
+  // تحديث الرأس
+  tableHeader.innerHTML = '<th>القاسم</th>';
+  for (let i = 0; i < tableData[0].length; i++) {
+    const th = document.createElement('th');
+    th.contentEditable = true;
+    th.textContent = tableData[0][i];
+    th.addEventListener('blur', updateTableData);
+    th.addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        this.blur();
+      }
+    });
+    tableHeader.appendChild(th);
+  }
+  
+  // تحديث الجسم
+  tableBody.innerHTML = '';
+  for (let i = 1; i <= 10; i++) {
+    const row = document.createElement('tr');
+    
+    const divisorCell = document.createElement('td');
+    divisorCell.textContent = i;
+    row.appendChild(divisorCell);
+    
+    for (let j = 0; j < tableData[0].length; j++) {
+      const cell = document.createElement('td');
+      const value = tableData[0][j];
+      const result = value / i;
+      
+      if (Number.isInteger(result)) {
+        cell.className = 'divisible';
+        cell.textContent = `${result}`;
+        
+        // إضافة الحروف إذا كان النظام مختار
+        const charSystem = document.getElementById('tableCharSystem').value;
+        if (charSystem !== 'none') {
+          const char = getTableChar(charSystem, result);
+          cell.textContent += ` (${char})`;
+        }
+      } else {
+        cell.className = 'not-divisible';
+        cell.textContent = value;
+        
+        // إضافة الحروف إذا كان النظام مختار
+        const charSystem = document.getElementById('tableCharSystem').value;
+        if (charSystem !== 'none') {
+          const char = getTableChar(charSystem, value);
+          cell.textContent += ` (${char})`;
+        }
+      }
+      
+      cell.addEventListener('dblclick', function() {
+        this.contentEditable = true;
+        this.focus();
+      });
+      
+      cell.addEventListener('blur', function() {
+        this.contentEditable = false;
+      });
+      
+      cell.addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          this.blur();
+          updateTableData();
+        }
+      });
+      
+      row.appendChild(cell);
+    }
+    
+    tableBody.appendChild(row);
+  }
+}
+
+function getTableChar(system, number) {
+  const numStr = number.toString();
+  let result = '';
+  
+  for (let i = 0; i < numStr.length; i++) {
+    const digit = parseInt(numStr[i]);
+    if (!isNaN(digit) && digit > 0) {
+      if (system === 'abjad') {
+        result += alphabets.abjad[(digit - 1) % alphabets.abjad.length];
+      } else if (system === 'hijai') {
+        result += alphabets.hijai[(digit - 1) % alphabets.hijai.length];
+      }
+    }
+  }
+  
+  return result;
+}
+
+function updateTableData() {
+  const headerCells = document.querySelectorAll('#tableHeader th');
+  tableData[0] = [];
+  
+  for (let i = 1; i < headerCells.length; i++) {
+    const value = parseInt(headerCells[i].textContent);
+    if (!isNaN(value)) {
+      tableData[0].push(value);
+    } else {
+      tableData[0].push(1); // قيمة افتراضية إذا كانت غير صالحة
+    }
+  }
+  
+  initializeInteractiveTable();
+  calculateTableResults();
+}
+
+function addTableRow() {
+  const newRow = [];
+  for (let i = 0; i < tableData[0].length; i++) {
+    newRow.push(tableData[0][i] + 1); // إضافة صف بقيم مختلفة
+  }
+  tableData.push(newRow);
+  
+  // إضافة عمود جديد للرأس
+  const tableHeader = document.getElementById('tableHeader');
+  const newTh = document.createElement('th');
+  newTh.contentEditable = true;
+  newTh.textContent = newRow[0];
+  newTh.addEventListener('blur', updateTableData);
+  newTh.addEventListener('keypress', function(e) {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      this.blur();
+    }
+  });
+  tableHeader.appendChild(newTh);
+  
+  // إضافة خلايا للصفوف الموجودة
+  const tableBody = document.getElementById('tableBody');
+  const rows = tableBody.querySelectorAll('tr');
+  
+  for (let i = 0; i < rows.length; i++) {
+    const cell = document.createElement('td');
+    const value = newRow[i % newRow.length];
+    const divisor = i + 1;
+    const result = value / divisor;
+    
+    if (Number.isInteger(result)) {
+      cell.className = 'divisible';
+      cell.textContent = `${result}`;
+      
+      const charSystem = document.getElementById('tableCharSystem').value;
+      if (charSystem !== 'none') {
+        const char = getTableChar(charSystem, result);
+        cell.textContent += ` (${char})`;
+      }
+    } else {
+      cell.className = 'not-divisible';
+      cell.textContent = value;
+      
+      const charSystem = document.getElementById('tableCharSystem').value;
+      if (charSystem !== 'none') {
+        const char = getTableChar(charSystem, value);
+        cell.textContent += ` (${char})`;
+      }
+    }
+    
+    cell.addEventListener('dblclick', function() {
+      this.contentEditable = true;
+      this.focus();
+    });
+    
+    cell.addEventListener('blur', function() {
+      this.contentEditable = false;
+    });
+    
+    cell.addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        this.blur();
+        updateTableData();
+      }
+    });
+    
+    rows[i].appendChild(cell);
+  }
+  
+  calculateTableResults();
+}
+
+function addTableColumn() {
+  // إضافة عمود جديد للرأس
+  const tableHeader = document.getElementById('tableHeader');
+  const newTh = document.createElement('th');
+  newTh.contentEditable = true;
+  newTh.textContent = (tableData[0].length + 1) * 2; // قيمة افتراضية
+  newTh.addEventListener('blur', updateTableData);
+  newTh.addEventListener('keypress', function(e) {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      this.blur();
+    }
+  });
+  tableHeader.appendChild(newTh);
+  
+  // تحديث tableData
+  tableData[0].push((tableData[0].length + 1) * 2);
+  
+  // إضافة خلايا للصفوف الموجودة
+  const tableBody = document.getElementById('tableBody');
+  const rows = tableBody.querySelectorAll('tr');
+  
+  for (let i = 0; i < rows.length; i++) {
+    const cell = document.createElement('td');
+    const value = tableData[0][tableData[0].length - 1];
+    const divisor = i + 1;
+    const result = value / divisor;
+    
+    if (Number.isInteger(result)) {
+      cell.className = 'divisible';
+      cell.textContent = `${result}`;
+      
+      const charSystem = document.getElementById('tableCharSystem').value;
+      if (charSystem !== 'none') {
+        const char = getTableChar(charSystem, result);
+        cell.textContent += ` (${char})`;
+      }
+    } else {
+      cell.className = 'not-divisible';
+      cell.textContent = value;
+      
+      const charSystem = document.getElementById('tableCharSystem').value;
+      if (charSystem !== 'none') {
+        const char = getTableChar(charSystem, value);
+        cell.textContent += ` (${char})`;
+      }
+    }
+    
+    cell.addEventListener('dblclick', function() {
+      this.contentEditable = true;
+      this.focus();
+    });
+    
+    cell.addEventListener('blur', function() {
+      this.contentEditable = false;
+    });
+    
+    cell.addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        this.blur();
+        updateTableData();
+      }
+    });
+    
+    rows[i].appendChild(cell);
+  }
+  
+  calculateTableResults();
+}
+
+function calculateTableResults() {
+  if (tableData.length === 0 || tableData[0].length === 0) return;
+  
+  const numbers = tableData[0];
+  
+  // حساب القاسم المشترك الأكبر
+  let gcdValue = numbers[0];
+  for (let i = 1; i < numbers.length; i++) {
+    gcdValue = gcd(gcdValue, numbers[i]);
+  }
+  
+  // حساب المضاعف المشترك الأصغر
+  let lcmValue = numbers[0];
+  for (let i = 1; i < numbers.length; i++) {
+    lcmValue = lcm(lcmValue, numbers[i]);
+  }
+  
+  // حساب القاسم المشترك الأوسط
+  const middleDivisor = calculateMiddleDivisor(numbers);
+  
+  // حساب المضاعف المشترك الأوسط
+  const middleMultiple = calculateMiddleMultiple(numbers);
+  
+  // عرض النتائج
+  document.getElementById('gcdResult').textContent = `القاسم المشترك الأكبر (GCD): ${gcdValue}`;
+  document.getElementById('lcmResult').textContent = `المضاعف المشترك الأصغر (LCM): ${lcmValue}`;
+  document.getElementById('middleDivisorResult').textContent = `القاسم المشترك الأوسط: ${middleDivisor}`;
+  document.getElementById('middleMultipleResult').textContent = `المضاعف المشترك الأوسط: ${middleMultiple}`;
+}
+
+function resetTable() {
+  tableData = [[6, 9, 12]];
+  initializeInteractiveTable();
+  calculateTableResults();
+}
+
+// إضافة مستمعي الأحداث للجدول التفاعلي
+document.getElementById('addRowBtn').addEventListener('click', addTableRow);
+document.getElementById('addColBtn').addEventListener('click', addTableColumn);
+document.getElementById('calculateBtn').addEventListener('click', calculateTableResults);
+document.getElementById('resetTableBtn').addEventListener('click', resetTable);
+document.getElementById('tableCharSystem').addEventListener('change', initializeInteractiveTable);
+
+// إضافة مستمعي الأحداث للجدول المقلوب
+document.getElementById('addFlippedRowBtn').addEventListener('click', addFlippedRow);
+document.getElementById('addFlippedColBtn').addEventListener('click', addFlippedColumn);
+document.getElementById('calculateFlippedBtn').addEventListener('click', () => {
+  initializeFlippedTable();
+  calculateIstikhara();
+});
+document.getElementById('resetFlippedBtn').addEventListener('click', resetFlippedTable);
+document.getElementById('flippedCharSystem').addEventListener('change', initializeFlippedTable);
+
+// إضافة مستمعي الأحداث للاستخارة
+document.getElementById('calculateIstikhara').addEventListener('click', calculateIstikhara);
+document.getElementById('randomIstikhara').addEventListener('click', randomIstikhara);
+document.getElementById('customIstikhara').addEventListener('click', customIstikhara);
+
+// ========== بداية الكود الأصلي ==========
+// Grid setup: 15 cells. We'll index 0..14 left-to-right top-to-bottom in 5x3.
+const ringGrid = document.getElementById('ringGrid');
+let cells = [];
+let values = Array.from({length:15},(_,i)=>i+1);
+let flipH=false, flipV=false;
+
+function getAlphaChar(setName, n){
+  const arr = alphabets[setName]||alphabets.hijai;
+  return arr[((n-1)%arr.length)];
+}
+
+// دالة للحصول على الحروف الموازية حسب اللغة المختارة
+function getParallelChar(language, n) {
+  const system = languageSystems[language] || languageSystems.arabic;
+  return system.getChar(n);
+}
+
+// دالة للحصول على الحروف المفككة للرقم
+function getExpandedLetters(setName, n) {
+  const arr = alphabets[setName]||alphabets.hijai;
+  const numStr = n.toString();
+  let result = [];
+  
+  for (let i = 0; i < numStr.length; i++) {
+    const digit = parseInt(numStr[i]);
+    if (!isNaN(digit) && digit > 0 && digit <= arr.length) {
+      result.push(arr[digit - 1]);
+    }
+  }
+  
+  return result.join(' ');
+}
+
+// دالة للاستنطاق بأنواعه المختلفة
+function getVocalization(setName, n, type) {
+  const letters = getExpandedLetters(setName, n);
+  
+  switch(type) {
+    case 'upper':
+      return letters.toUpperCase();
+    case 'middle':
+      return letters;
+    case 'lower':
+      return letters.toLowerCase();
+    default:
+      return letters;
+  }
+}
+
+// دالة لحساب الجفر
+function computeJafr(num) {
+  return (num * 7 + 3) % 28;
+}
+
+// دالة لحساب الإدريسي
+function computeIdrisi(num) {
+  return (num * num + 11) % 360;
+}
+
+// دالة لحكمة سليمان
+function solomonsWisdom(num) {
+  return (num * 3 + 7) % 99;
+}
+
+// دالة لحكمة لقمان
+function luqmansWisdom(num) {
+  return (num * 5 + 13) % 77;
+}
+
+// دالة لخدمة الدابة
+function computeCreatureService(num) {
+  return (num * 12 + 5) % 144;
+}
+
+// دالة لتحليل الاسم
+function analyzeName(name) {
+  let totalValue = 0;
+  let letterAnalysis = [];
+  
+  for (let i = 0; i < name.length; i++) {
+    const char = name[i];
+    const charValue = getCharValue(char);
+    totalValue += charValue;
+    letterAnalysis.push({
+      char: char,
+      value: charValue,
+      expanded: getExpandedLetters('abjad', charValue)
+    });
+  }
+  
+  return {
+    totalValue,
+    letterAnalysis,
+    jafrValue: computeJafr(totalValue),
+    idrisiValue: computeIdrisi(totalValue),
+    solomonValue: solomonsWisdom(totalValue),
+    luqmanValue: luqmansWisdom(totalValue),
+    creatureValue: computeCreatureService(totalValue)
+  };
+}
+
+// دالة للحصول على قيمة الحرف في نظام الأبجد
+function getCharValue(char) {
+  const abjadValues = {
+    'ا': 1, 'أ': 1, 'إ': 1, 'آ': 1,
+    'ب': 2, 'ج': 3, 'د': 4, 'ه': 5, 'و': 6,
+    'ز': 7, 'ح': 8, 'ط': 9, 'ي': 10,
+    'ك': 20, 'ل': 30, 'م': 40, 'ن': 50,
+    'س': 60, 'ع': 70, 'ف': 80, 'ص': 90,
+    'ق': 100, 'ر': 200, 'ش': 300, 'ت': 400,
+    'ث': 500, 'خ': 600, 'ذ': 700, 'ض': 800,
+    'ظ': 900, 'غ': 1000
+  };
+  
+  return abjadValues[char] || 0;
+}
+
+// دالة لتحديث جداول الاستنطاق والجفر
+function updateAdvancedTables() {
+  const alphaSet = document.getElementById('alphaSet').value;
+  const vocalizationType = document.getElementById('vocalizationType').value;
+  const language = document.getElementById('languageSet').value;
+  
+  // تحديث جدول الاستنطاق
+  const vocalizationBody = document.getElementById('vocalizationTableBody');
+  vocalizationBody.innerHTML = '';
+  
+  for (let i = 1; i <= 15; i++) {
+    const row = document.createElement('tr');
+    
+    const numCell = document.createElement('td');
+    numCell.textContent = i;
+    
+    const lettersCell = document.createElement('td');
+    lettersCell.textContent = getExpandedLetters(alphaSet, i);
+    
+    const upperCell = document.createElement('td');
+    upperCell.textContent = getVocalization(alphaSet, i, 'upper');
+    
+    const middleCell = document.createElement('td');
+    middleCell.textContent = getVocalization(alphaSet, i, 'middle');
+    
+    const lowerCell = document.createElement('td');
+    lowerCell.textContent = getVocalization(alphaSet, i, 'lower');
+    
+    row.appendChild(numCell);
+    row.appendChild(lettersCell);
+    row.appendChild(upperCell);
+    row.appendChild(middleCell);
+    row.appendChild(lowerCell);
+    
+    vocalizationBody.appendChild(row);
+  }
+  
+  // تحديث جدول الجفر والإدريسي
+  const gematriaBody = document.getElementById('gematriaTableBody');
+  gematriaBody.innerHTML = '';
+  
+  for (let i = 1; i <= 15; i++) {
+    const row = document.createElement('tr');
+    
+    const numCell = document.createElement('td');
+    numCell.textContent = i;
+    
+    const jafrCell = document.createElement('td');
+    jafrCell.textContent = computeJafr(i);
+    
+    const idrisiCell = document.createElement('td');
+    idrisiCell.textContent = computeIdrisi(i);
+    
+    const solomonCell = document.createElement('td');
+    solomonCell.textContent = solomonsWisdom(i);
+    
+    const luqmanCell = document.createElement('td');
+    luqmanCell.textContent = luqmansWisdom(i);
+    
+    row.appendChild(numCell);
+    row.appendChild(jafrCell);
+    row.appendChild(idrisiCell);
+    row.appendChild(solomonCell);
+    row.appendChild(luqmanCell);
+    
+    gematriaBody.appendChild(row);
+  }
+  
+  // تحديث جدول أسماء الله الحسنى
+  const divineBody = document.getElementById('divineNamesBody');
+  divineBody.innerHTML = '';
+  
+  divineNames.forEach(item => {
+    const row = document.createElement('tr');
+    
+    const numCell = document.createElement('td');
+    numCell.textContent = item.number;
+    
+    const nameCell = document.createElement('td');
+    nameCell.textContent = item.name;
+    
+    const valueCell = document.createElement('td');
+    valueCell.textContent = item.value;
+    
+    const effectCell = document.createElement('td');
+    effectCell.textContent = item.effect;
+    
+    const charCell = document.createElement('td');
+    charCell.textContent = getParallelChar(language, item.number);
+    
+    row.appendChild(numCell);
+    row.appendChild(nameCell);
+    row.appendChild(valueCell);
+    row.appendChild(effectCell);
+    row.appendChild(charCell);
+    
+    divineBody.appendChild(row);
+  });
+  
+  // تحديث جدول الحكم
+  const wisdomBody = document.getElementById('wisdomBody');
+  wisdomBody.innerHTML = '';
+  
+  wisdomSayings.forEach(item => {
+    const row = document.createElement('tr');
+    
+    const typeCell = document.createElement('td');
+    typeCell.textContent = item.type;
+    
+    const textCell = document.createElement('td');
+    textCell.textContent = item.text;
+    
+    const appCell = document.createElement('td');
+    appCell.textContent = item.application;
+    
+    const valueCell = document.createElement('td');
+    valueCell.textContent = item.value;
+    
+    row.appendChild(typeCell);
+    row.appendChild(textCell);
+    row.appendChild(appCell);
+    row.appendChild(valueCell);
+    
+    wisdomBody.appendChild(row);
+  });
+}
+
+// دالة لتحديث الجدول الشامل
+function updateComprehensiveTable() {
+  const alphaSet = document.getElementById('alphaSet').value;
+  const language = document.getElementById('languageSet').value;
+  const multipleType = document.getElementById('multipleType').value;
+  const divisorType = document.getElementById('divisorType').value;
+  
+  const numericValues = values.filter(v => typeof v === 'number');
+  const comprehensiveBody = document.getElementById('comprehensiveTableBody');
+  comprehensiveBody.innerHTML = '';
+  
+  // إضافة بيانات الخاتم
+  values.forEach((value, index) => {
+    const row = document.createElement('tr');
+    
+    const typeCell = document.createElement('td');
+    typeCell.textContent = `خانة ${index + 1}`;
+    
+    const valueCell = document.createElement('td');
+    valueCell.textContent = value;
+    
+    const charCell = document.createElement('td');
+    charCell.textContent = typeof value === 'number' ? 
+      getParallelChar(language, value) : '-';
+    
+    // حساب المضاعف المشترك
+    const multipleCell = document.createElement('td');
+    if (typeof value === 'number' && numericValues.length > 0) {
+      let multipleValue;
+      if (multipleType === 'lcm') {
+        multipleValue = lcm(value, numericValues[0]);
+        for (let i = 1; i < numericValues.length; i++) {
+          multipleValue = lcm(multipleValue, numericValues[i]);
+        }
+      } else if (multipleType === 'middle') {
+        multipleValue = calculateMiddleMultiple([value, ...numericValues]);
+      } else { // largest
+        multipleValue = value * Math.max(...numericValues);
+      }
+      multipleCell.textContent = multipleValue;
+    } else {
+      multipleCell.textContent = '-';
+    }
+    
+    // حساب القاسم المشترك
+    const divisorCell = document.createElement('td');
+    if (typeof value === 'number' && numericValues.length > 0) {
+      let divisorValue;
+      if (divisorType === 'gcd') {
+        divisorValue = gcd(value, numericValues[0]);
+        for (let i = 1; i < numericValues.length; i++) {
+          divisorValue = gcd(divisorValue, numericValues[i]);
+        }
+      } else if (divisorType === 'middle') {
+        divisorValue = calculateMiddleDivisor([value, ...numericValues]);
+      } else { // smallest
+        divisorValue = 1; // القاسم المشترك الأصغر دائماً 1
+      }
+      divisorCell.textContent = divisorValue;
+    } else {
+      divisorCell.textContent = '-';
+    }
+    
+    const jafrCell = document.createElement('td');
+    jafrCell.textContent = typeof value === 'number' ? computeJafr(value) : '-';
+    
+    const idrisiCell = document.createElement('td');
+    idrisiCell.textContent = typeof value === 'number' ? computeIdrisi(value) : '-';
+    
+    const solomonCell = document.createElement('td');
+    solomonCell.textContent = typeof value === 'number' ? solomonsWisdom(value) : '-';
+    
+    const luqmanCell = document.createElement('td');
+    luqmanCell.textContent = typeof value === 'number' ? luqmansWisdom(value) : '-';
+    
+    const creatureCell = document.createElement('td');
+    creatureCell.textContent = typeof value === 'number' ? computeCreatureService(value) : '-';
+    
+    row.appendChild(typeCell);
+    row.appendChild(valueCell);
+    row.appendChild(charCell);
+    row.appendChild(multipleCell);
+    row.appendChild(divisorCell);
+    row.appendChild(jafrCell);
+    row.appendChild(idrisiCell);
+    row.appendChild(solomonCell);
+    row.appendChild(luqmanCell);
+    row.appendChild(creatureCell);
+    
+    comprehensiveBody.appendChild(row);
+  });
+  
+  // إضافة صفوف إضافية للتحليلات العامة
+  if (numericValues.length > 0) {
+    // صف للمضاعف المشترك الأصغر العام
+    const lcmRow = document.createElement('tr');
+    lcmRow.style.backgroundColor = 'rgba(0,100,255,0.1)';
+    
+    const lcmTypeCell = document.createElement('td');
+    lcmTypeCell.textContent = "المضاعف المشترك الأصغر";
+    lcmTypeCell.colSpan = 3;
+    
+    const lcmValueCell = document.createElement('td');
+    let lcmValue = numericValues[0];
+    for (let i = 1; i < numericValues.length; i++) {
+      lcmValue = lcm(lcmValue, numericValues[i]);
+    }
+    lcmValueCell.textContent = lcmValue;
+    lcmValueCell.colSpan = 7;
+    
+    lcmRow.appendChild(lcmTypeCell);
+    lcmRow.appendChild(lcmValueCell);
+    comprehensiveBody.appendChild(lcmRow);
+    
+    // صف للقاسم المشترك الأكبر العام
+    const gcdRow = document.createElement('tr');
+    gcdRow.style.backgroundColor = 'rgba(255,100,0,0.1)';
+    
+    const gcdTypeCell = document.createElement('td');
+    gcdTypeCell.textContent = "القاسم المشترك الأكبر";
+    gcdTypeCell.colSpan = 3;
+    
+    const gcdValueCell = document.createElement('td');
+    let gcdValue = numericValues[0];
+    for (let i = 1; i < numericValues.length; i++) {
+      gcdValue = gcd(gcdValue, numericValues[i]);
+    }
+    gcdValueCell.textContent = gcdValue;
+    gcdValueCell.colSpan = 7;
+    
+    gcdRow.appendChild(gcdTypeCell);
+    gcdRow.appendChild(gcdValueCell);
+    comprehensiveBody.appendChild(gcdRow);
+  }
+}
+
+function renderGrid(){ ringGrid.innerHTML=''; cells=[];
+  // create cells: positions 0..14
+  for(let i=0;i<15;i++){
+    const el = document.createElement('div'); el.className='cell';
+    // center index chosen 7 (row2 col3)
+    if(i===7){
+      const circ = document.createElement('div'); circ.className='center-circle';
+      circ.textContent = values[i];
+      // add sun above and moon below as badges
+      const sun = document.createElement('div'); sun.className='sun'; sun.textContent = '☼'; sun.title='الشمس (13 أعلى)';
+      circ.appendChild(sun);
+      const moon = document.createElement('div'); moon.className='moon'; moon.textContent='☾'; moon.title='القمر (15 أسفل)';
+      circ.appendChild(moon);
+      el.appendChild(circ);
+      const alpha = document.createElement('div'); alpha.className='alpha'; alpha.textContent = getAlphaChar(document.getElementById('alphaSet').value, values[i]);
+      el.appendChild(alpha);
+    } else {
+      const inp = document.createElement('input'); inp.value = values[i]; inp.dataset.idx = i;
+      inp.addEventListener('change', e=>{ const v = e.target.value.trim(); values[i]= sanitizeValue(v); renderGrid(); });
+      inp.addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          this.blur();
+          analyzeRing();
+        }
+      });
+      el.appendChild(inp);
+      const alpha = document.createElement('div'); alpha.className='alpha'; alpha.textContent = getAlphaChar(document.getElementById('alphaSet').value, values[i]);
+      el.appendChild(alpha);
+    }
+    // style direction and flips
+    if(flipH) el.style.transform = (el.style.transform || '') + ' scaleX(-1)';
+    if(flipV) el.style.transform = (el.style.transform || '') + ' scaleY(-1)';
+
+    ringGrid.appendChild(el); cells.push(el);
+  }
+}
+
+function sanitizeValue(v){
+  // allow number or short text
+  if(v==='') return '';
+  const n = parseInt(v);
+  if(!isNaN(n)) return n;
+  return v;
+}
+
+// apply command language: C center, U up, D down, UL, UR, LL, LR, L, R, TL, TR, BL, BR
+function applyCommand(cmd){
+  // cmd like: C=14;U=13;D=15;UR=2;BR=4
+  const parts = cmd.split(/[;,]+/).map(s=>s.trim()).filter(Boolean);
+  const mapPos = {
+    C:7,
+    U:2, // above center
+    D:12, // below center
+    L:6,
+    R:8,
+    UL:1, UR:3, TL:0, TR:4, LL:11, LR:13, BL:10, BR:14
+  };
+  parts.forEach(p=>{
+    const m = p.split('='); if(m.length<2) return;
+    const key = m[0].toUpperCase(); const val = m.slice(1).join('=');
+    const pos = mapPos[key]; if(pos===undefined) return;
+    values[pos] = sanitizeValue(val);
+  });
+  // special automatic: place sun and moon if C set
+  renderGrid();
+}
+
+// initial desired mapping based on user: center 14, above 13 under it 15, others as specified
+function setupInitial(){
+  values = Array.from({length:15},(_,i)=>i+1);
+  // center 14
+  values[7] = 14; // center
+  values[2] = 13; // above
+  values[12] = 15; // below
+  // user earlier: "ثمانية في المربع اعلاه اليميني 2" mapping: place 8 at TL? accept manual later
+  renderGrid();
+}
+
+// events
+document.getElementById('applyCmd').addEventListener('click', ()=>{ applyCommand(document.getElementById('cmdInput').value); });
+
+// flip controls
+document.getElementById('flipH').addEventListener('click', ()=>{ flipH = !flipH; renderGrid(); });
+document.getElementById('flipV').addEventListener('click', ()=>{ flipV = !flipV; renderGrid(); });
+
+// center text and reversed
+const centerTextInput = document.getElementById('centerText');
+centerTextInput.addEventListener('input', ()=>{
+  const txt = centerTextInput.value || '';
+  values[7] = txt; // display text in center
+  renderGrid();
+});
+
+// apply numeric center field
+document.getElementById('centerVal').addEventListener('change', ()=>{ const v=document.getElementById('centerVal').value; if(v!=='') values[7]=sanitizeValue(v); renderGrid(); });
+document.getElementById('upVal').addEventListener('change', ()=>{ const v=document.getElementById('upVal').value; if(v!=='') values[2]=sanitizeValue(v); renderGrid(); });
+document.getElementById('downVal').addEventListener('change', ()=>{ const v=document.getElementById('downVal').value; if(v!=='') values[12]=sanitizeValue(v); renderGrid(); });
+
+document.getElementById('rightVal').addEventListener('change', ()=>{ const v=document.getElementById('rightVal').value; if(v!=='') values[8]=sanitizeValue(v); renderGrid(); });
+
+// alphabet change
+document.getElementById('alphaSet').addEventListener('change', ()=>{ 
+  renderGrid(); 
+  updateAdvancedTables();
+});
+
+// language change
+document.getElementById('languageSet').addEventListener('change', ()=>{ 
+  updateAdvancedTables();
+  updateComprehensiveTable();
+});
+
+// theme select
+document.getElementById('themeSel').addEventListener('change', e=>{ document.documentElement.setAttribute('data-theme', e.target.value==='dark'?'dark':''); });
+
+// analyze
+function analyzeRing(){
+  const out = document.getElementById('ringAnalysis');
+  const nums = values.map(v=> typeof v === 'number' ? v : v);
+  // simple numeric analysis for numeric cells
+  const numeric = values.filter(v=> typeof v === 'number');
+  const freq = {};
+  numeric.forEach(n=>freq[n]=(freq[n]||0)+1);
+  const repeated = Object.entries(freq).filter(([k,v])=>v>1).map(([k,v])=>`${k} (مرات:${v})`);
+  // gcd/ lcm for numeric subset
+  let g = numeric.length? numeric[0]:0; for(let i=1;i<numeric.length;i++) g = gcd(g,numeric[i]);
+  let L = numeric.length? numeric[0]:0; for(let i=1;i<numeric.length;i++) L = lcm(L,numeric[i]);
+  let html = `<b>قائمة الخانات:</b> ${values.join(' | ')}<br>`;
+  html += `<b>مكررات:</b> ${repeated.length?repeated.join(', '):'لا توجد'}<br>`;
+  html += `<b>GCD للأرقام:</b> ${g} | <b>LCM:</b> ${L}<br>`;
+  html += `<b>الأحرف تحت الأرقام (حسب المجموعة المختارة):</b><br>`;
+  const alphaSet = document.getElementById('alphaSet').value;
+  values.forEach((v,idx)=>{
+    const ch = typeof v === 'number' ? getAlphaChar(alphaSet, v) : '-';
+    html += `${idx+1} => ${v} : ${ch}<br>`;
+  });
+  out.innerHTML = html;
+}
+
+document.getElementById('analyzeRing').addEventListener('click', analyzeRing);
+
+// reset
+document.getElementById('resetRing').addEventListener('click', ()=>{ setupInitial(); document.getElementById('cmdInput').value=''; document.getElementById('centerVal').value=''; document.getElementById('upVal').value=''; document.getElementById('downVal').value=''; document.getElementById('rightVal').value=''; document.getElementById('centerText').value=''; document.getElementById('ringAnalysis').innerHTML=''; });
+
+// general numbers analyze
+document.getElementById('analyzeBtn').addEventListener('click', ()=>{
+  const s = document.getElementById('numsInput').value||''; const arr = parseNums(s);
+  const divs = document.getElementById('divisors'); const mults = document.getElementById('multiples'); const out = document.getElementById('analysisOut');
+  const middleDiv = document.getElementById('middleDivisor');
+  
+  if(arr.length<1){ divs.textContent='أدخل أرقاماً مفصولة'; mults.textContent='--'; middleDiv.textContent='--'; out.innerHTML=''; return; }
+  const allDivs = arr.map(n=>{ const d=[]; for(let i=1;i<=Math.abs(n);i++) if(n%i===0) d.push(i); return d; });
+  divs.innerHTML = arr.map((n,i)=>n+': ['+allDivs[i].join(', ')+']').join('<br>');
+  function multiples(n,limit=20){ const r=[]; for(let k=1;k<=limit;k++) r.push(n*k); return r; }
+  let common = multiples(arr[0],40);
+  for(let i=1;i<arr.length;i++) common = common.filter(x=>multiples(arr[i],80).includes(x));
+  mults.textContent = common.slice(0,20).join(', ') || 'لا توجد ضمن الحد';
+  
+  // حساب القاسم المشترك الأوسط
+  const middleDivisor = calculateMiddleDivisor(arr);
+  middleDiv.textContent = middleDivisor;
+  
+  let g=arr[0]; for(let i=1;i<arr.length;i++) g=gcd(g,arr[i]);
+  let L=arr[0]; for(let i=1;i<arr.length;i++) L=lcm(L,arr[i]);
+  document.getElementById('gcdlcm').textContent = 'GCD='+g+' | LCM='+L;
+  const mt=document.getElementById('multTable'); mt.innerHTML=''; const rows=8; const header=document.createElement('div'); header.style.display='flex'; arr.forEach(n=>{ const col=document.createElement('div'); col.style.flex='1'; col.style.padding='6px'; col.style.borderRight='1px solid rgba(0,0,0,0.07)'; col.innerHTML='<b>'+n+'</b>'; header.appendChild(col); }); mt.appendChild(header);
+  for(let r=1;r<=rows;r++){ const row=document.createElement('div'); row.style.display='flex'; arr.forEach(n=>{ const col=document.createElement('div'); col.style.flex='1'; col.style.padding='6px'; col.textContent = (n*r); row.appendChild(col); }); mt.appendChild(row); }
+  out.innerHTML = '<b>ملاحظات:</b><br>GCD='+g+' ، LCM='+L+'<br>عدد الأرقام: '+arr.length;
+});
+
+// تحليل الاسم
+document.getElementById('analyzeName').addEventListener('click', () => {
+  const name = document.getElementById('nameInput').value;
+  const resultDiv = document.getElementById('nameAnalysisResult');
+  
+  if (!name) {
+    resultDiv.innerHTML = '<p>يرجى إدخال اسم للتحليل</p>';
+    return;
+  }
+  
+  const analysis = analyzeName(name);
+  
+  let html = `<h4>تحليل الاسم: "${name}"</h4>`;
+  html += `<p><b>القيمة العددية الكلية:</b> ${analysis.totalValue}</p>`;
+  html += `<p><b>قيمة الجفر:</b> ${analysis.jafrValue}</p>`;
+  html += `<p><b>قيمة الإدريسي:</b> ${analysis.idrisiValue}</p>`;
+  html += `<p><b>حكمة سليمان:</b> ${analysis.solomonValue}</p>`;
+  html += `<p><b>حكمة لقمان:</b> ${analysis.luqmanValue}</p>`;
+  html += `<p><b>خدمة الدابة:</b> ${analysis.creatureValue}</p>`;
+  
+  html += `<p><b>تحليل الحروف:</b></p><ul>`;
+  analysis.letterAnalysis.forEach(item => {
+    html += `<li>${item.char} = ${item.value} (${item.expanded})</li>`;
+  });
+  html += `</ul>`;
+  
+  resultDiv.innerHTML = html;
+});
+
+// تحديث الاستنطاق
+document.getElementById('updateVocalization').addEventListener('click', () => {
+  updateAdvancedTables();
+});
+
+// تحديث الجدول الشامل
+document.getElementById('updateComprehensive').addEventListener('click', () => {
+  updateComprehensiveTable();
+});
+
+// تحديث الجدول الشامل عند تغيير نوع الحسابات
+document.getElementById('multipleType').addEventListener('change', () => {
+  updateComprehensiveTable();
+});
+
+document.getElementById('divisorType').addEventListener('change', () => {
+  updateComprehensiveTable();
+});
+
+// تهيئة الجداول المتقدمة عند التحميل
+document.addEventListener('DOMContentLoaded', () => {
+  updateAdvancedTables();
+  updateComprehensiveTable();
+  initializeInteractiveTable();
+  initializeFlippedTable();
+  calculateTableResults();
+});
+
+// quick start
+setupInitial(); 
+renderGrid();
+</script>
+</body>
+</html>
